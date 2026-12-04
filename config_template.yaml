@@ -1,0 +1,98 @@
+# version 20260512.000
+
+
+# request template name (template to use for request tickets)
+template_name: "Default Request"
+
+# subject of the problem will be prepended with this string
+subject_prefix: "StellarCyber Alert: "
+
+# KEY VALUES are used as the manage engine priority name (evidently case-sensitive) and must match those used by ME
+# They are listed in the order they are processed/checked against the case score
+#  - if case score is greater than the "min" value, then it is considered a match and processing stops
+#  - due date appears to be set in the ticket automatically by ME based on the priority name, therefore "hours" is a placeholder
+SLA:
+  Critical:
+    min: 90
+    hours: 1
+    stellar_severity: "Critical"
+  High:
+    min: 75
+    hours: 2
+    stellar_severity: "High"
+  Moderate:
+    min: 50
+    hours: 6
+    stellar_severity: "Medium"
+  Low:
+    min: 25
+    hours: 48
+    stellar_severity: "Low"
+  Informational:
+    min: 1
+    hours: 72
+    stellar_severity: "Low"
+
+# set to true to update the stellar case with manage engine priority
+sync_me_priority: false
+
+# manage engine defaults for request tickets
+# these must be valid values for the manage engine template for request ticket creation
+request_ticket_impact: "Affects User"
+request_ticket_urgency: "Moderate"
+request_ticket_category: "Software"
+request_ticket_subcategory: "Stellar Cyber"
+request_ticket_item: "SIEM"
+request_ticket_level: "Green Team Engineer"
+
+# for testing, to bypass existing open tickets and just pull new cases from stellar
+# set to true to examine me tickets and sync stellar status
+me_problem_sync: false
+
+# 20260512.000 - sync retry counter limit
+# set to zero for unlimited retries
+sync_retry_limit: 3
+
+# Stellar Cyber DP (API server)
+stellar_dp: "<some stellar DP url>"
+
+# for stellar case polling and comment / marking inprogress
+stellar_user: "ME_API@donotuse.ever"
+stellar_api_key: "xxxxxxxxxxxxxx"
+stellar_saas: true
+
+# tag to add to cases once opened in jira
+stellar_case_tag: "me_issue_opened"
+
+# polling interval in minutes for new cases
+stellar_poll_interval: 5
+
+# filename to keep the checkpoint timestamp
+checkpoint_file: "me_checkpoint"
+
+# list of tenants to filter in
+# the tenant names listed here should match the names exactly as they appear in stellar
+# if commented out, then cases from all tenants will be included
+#tenant_filter:
+#  - "azure_ad_riskyuser"
+#  - "another tenant"
+
+# map the stellar tenant name to the manage engine customer name
+# the stellar tenant name should exactly match the name as it appears in stellar
+# the manage engine customer name should match exactly how the name appears in manage engine
+# comment out to ignore
+tenant_to_customer_map:
+  "stellar tenant":  "manage engine company name"
+  "Root Tenant":  "manage engine company name"
+
+# regular expression used to identify the manage engine company name within the stellar tenant name
+# this is processed after the filter and mapping above
+# comment out to ignore
+# e.g. 15433 - Some Tenant
+# tenant_regex: '^[0-9]+\s\-\s(.+)$'
+
+# company name to use for fallback in the case where the stellar tenant name does not match any company name
+menage_engine_fallback_company: "the manage engine company to use in the case of no match"
+
+
+
