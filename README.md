@@ -11,7 +11,7 @@ There are 2 important files associated with the Sync service that are contained 
 
 1. Clone this project on a target machine running docker
    
-    ```git clone git@github.com:scse-tools/manage_engine_service_desk.git```
+    ```git clone git@github.com:scse-tools/manage-engine-sync.git```
 
 2. Navigate to the cloned repo and build the docker image
    
