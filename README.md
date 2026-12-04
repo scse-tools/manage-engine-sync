@@ -26,6 +26,9 @@ There are 2 important files associated with the Sync service that are contained 
    ```cp config_template.yaml /some/config/directory/config.yaml```
    
    ```vi /some/config/directory/config.yaml```
+    
+    - Placing this directive in the config will provide a test run rather than attempt to sync
+    `DRY_RUN: 1`
 
 5. Create a highly protected directory to store the environmental variables that contain all the credentials needed for the service.
 
